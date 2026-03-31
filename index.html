@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S&B x SketchDeck - Quarterly Board Deck Production</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #161638;
+  --navy-dark: #0e0e24;
+  --blue: #0077E4;
+  --blue-light: #3391e8;
+  --yellow: #DBDE00;
+  --yellow-muted: #c4c700;
+  --offwhite: #EEECEA;
+  --white: #FFFFFF;
+  --dark: #161638;
+  --mid: #54595F;
+  --border: rgba(22,22,56,0.1);
+  --card-bg: rgba(22,22,56,0.03);
+  --card-border: rgba(22,22,56,0.08);
+  --radius: 16px;
+  --radius-sm: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--white);
+  color: var(--dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3.5rem;
+  height: 64px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+nav .nav-logo { display: flex; align-items: center; text-decoration: none; }
+nav .nav-logo img { height: 24px; width: auto; }
+nav ul { list-style: none; display: flex; gap: 2rem; }
+nav ul a {
+  font-size: 0.82rem; font-weight: 500; color: var(--mid);
+  text-decoration: none; letter-spacing: 0.01em;
+}
+nav ul a:hover { color: var(--dark); }
+.nav-cta {
+  font-size: 0.82rem; font-weight: 600; color: var(--white);
+  background: var(--navy); padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-sm); text-decoration: none;
+  border: 1px solid var(--navy); transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.nav-cta:hover { opacity: 0.85; }
+
+/* HERO */
+.hero {
+  padding: 9rem 5rem 5rem;
+  background: var(--navy);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -20%;
+  width: 70%; height: 200%;
+  background: radial-gradient(ellipse, rgba(219,222,0,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero .tag {
+  font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.45);
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2rem;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif; font-weight: 600;
+  font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1.08;
+  max-width: 700px; margin-bottom: 1.5rem;
+}
+.hero h1 .accent { color: var(--yellow); font-style: normal; -webkit-text-fill-color: var(--yellow); }
+.hero .subtitle {
+  font-size: 1.1rem; color: rgba(255,255,255,0.6);
+  max-width: 600px; line-height: 1.65; margin-bottom: 2.5rem;
+}
+.hero .actions { display: flex; gap: 1rem; margin-bottom: 3rem; }
+.hero .actions a {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.75rem 1.5rem; border-radius: var(--radius-sm);
+  font-size: 0.88rem; font-weight: 600; text-decoration: none;
+  transition: all 0.2s;
+}
+.hero .actions .primary { background: var(--white); color: var(--navy); }
+.hero .actions .primary:hover { opacity: 0.9; }
+.hero .actions .secondary {
+  background: transparent; color: var(--white);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.hero .actions .secondary:hover { border-color: rgba(255,255,255,0.5); }
+
+.stats-bar {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2rem; padding: 2rem 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  max-width: 700px;
+}
+.stat .value {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 1.5rem; color: var(--white); margin-bottom: 0.25rem;
+}
+.stat .label { font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.4; }
+
+/* SECTIONS */
+section { padding: 6rem 5rem; }
+section.bg-offwhite { background: var(--offwhite); }
+section.bg-navy { background: var(--navy); color: var(--white); }
+.section-tag {
+  font-size: 0.75rem; font-weight: 600; color: var(--mid);
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem;
+}
+section.bg-navy .section-tag { color: rgba(255,255,255,0.4); }
+.section-title {
+  font-family: 'Syne', sans-serif; font-weight: 500;
+  font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.12;
+  max-width: 600px; margin-bottom: 0.75rem;
+}
+.section-subtitle {
+  font-size: 1rem; color: var(--mid); max-width: 600px;
+  line-height: 1.65; margin-bottom: 3rem;
+}
+section.bg-navy .section-subtitle { color: rgba(255,255,255,0.5); }
+
+/* CONTEXT SECTION */
+.context-body {
+  font-size: 1rem; color: var(--mid); max-width: 700px;
+  line-height: 1.75; margin-bottom: 3rem;
+}
+.goals-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.goal-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2rem;
+}
+.goal-card .icon { font-size: 1.5rem; margin-bottom: 1rem; }
+.goal-card h3 {
+  font-family: 'Syne', sans-serif; font-weight: 500;
+  font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);
+}
+.goal-card p { font-size: 0.88rem; color: var(--mid); line-height: 1.65; }
+
+/* APPROACH */
+.approach-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem; margin-top: 2rem;
+}
+.approach-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 2rem;
+}
+.approach-card h3 {
+  font-family: 'Syne', sans-serif; font-weight: 500;
+  font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);
+}
+.approach-card p { font-size: 0.88rem; color: var(--mid); line-height: 1.65; }
+
+/* TIMELINE / PROCESS */
+.timeline { margin-top: 2.5rem; }
+.timeline-item {
+  display: grid; grid-template-columns: 48px 1fr;
+  gap: 1.5rem; margin-bottom: 2.5rem;
+  position: relative;
+}
+.timeline-item:not(:last-child)::after {
+  content: ''; position: absolute;
+  left: 23px; top: 48px; bottom: -1.5rem;
+  width: 1px; background: rgba(219,222,0,0.2);
+}
+.timeline-number {
+  width: 48px; height: 48px;
+  border: 2px solid var(--yellow);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.8rem;
+  color: var(--yellow); z-index: 1;
+}
+.timeline-content h3 {
+  font-family: 'Syne', sans-serif; font-weight: 500;
+  font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--white);
+}
+.timeline-content p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.65; max-width: 600px; }
+.timeline-content .phase-tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 600;
+  color: var(--yellow); background: rgba(219,222,0,0.15);
+  padding: 0.25rem 0.65rem; border-radius: 6px;
+  margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.timeline-content .month-tag {
+  display: inline-block; font-size: 0.68rem; font-weight: 600;
+  color: rgba(255,255,255,0.35); margin-left: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+/* PRICING */
+.pricing-table {
+  width: 100%; border-collapse: collapse; margin-top: 2rem;
+  background: var(--white); border-radius: var(--radius);
+  overflow: hidden; border: 1px solid var(--border);
+}
+.pricing-table th {
+  text-align: left; padding: 1rem 1.5rem;
+  font-size: 0.72rem; font-weight: 600; color: var(--mid);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  background: var(--card-bg); border-bottom: 1px solid var(--border);
+}
+.pricing-table td {
+  padding: 1rem 1.5rem; font-size: 0.92rem;
+  border-bottom: 1px solid var(--border);
+}
+.pricing-table tr:last-child td {
+  font-family: 'Inter', sans-serif; font-weight: 600;
+  font-size: 1rem; background: rgba(22,22,56,0.04);
+  border-top: 2px solid var(--navy);
+}
+.pricing-table .cost-col { text-align: right; font-weight: 600; }
+.pricing-note {
+  font-size: 0.78rem; color: var(--mid); margin-top: 1rem;
+  font-style: italic;
+}
+
+.pricing-summary {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; margin-top: 2.5rem;
+}
+.pricing-stat {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem; text-align: center;
+}
+.pricing-stat .ps-value {
+  font-family: 'Syne', sans-serif; font-weight: 600;
+  font-size: 1.5rem; color: var(--navy); margin-bottom: 0.25rem;
+}
+.pricing-stat .ps-label { font-size: 0.78rem; color: var(--mid); }
+
+/* DELIVERABLES */
+.deliverables-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; margin-top: 2rem;
+}
+.deliverable-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 2rem;
+}
+.deliverable-card .icon { font-size: 1.5rem; margin-bottom: 1rem; }
+.deliverable-card h3 {
+  font-family: 'Syne', sans-serif; font-weight: 500;
+  font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);
+}
+.deliverable-card p { font-size: 0.88rem; color: var(--mid); line-height: 1.65; }
+
+/* WHY SKETCHDECK */
+.why-stats {
+  display: flex; gap: 2.5rem; margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+.why-stat .ws-value {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 1.3rem; color: var(--yellow); margin-bottom: 0.15rem;
+}
+.why-stat .ws-label { font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem; margin-top: 2rem;
+}
+.why-card {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius); padding: 2rem;
+}
+.why-card h3 {
+  font-family: 'Syne', sans-serif; font-weight: 500;
+  font-size: 1rem; color: var(--white); margin-bottom: 0.75rem;
+}
+.why-card p { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+/* CONTACT / CTA */
+.cta-section {
+  text-align: center; padding: 6rem 5rem;
+}
+.cta-section .section-title { max-width: 700px; margin: 0 auto 0.75rem; }
+.cta-section .section-subtitle { max-width: 550px; margin: 0 auto 2rem; }
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.85rem 2rem; background: var(--navy); color: var(--white);
+  font-size: 0.92rem; font-weight: 600; border-radius: var(--radius-sm);
+  text-decoration: none; transition: background 0.2s;
+}
+.cta-btn:hover { background: var(--blue); }
+
+/* FOOTER */
+footer {
+  padding: 2rem 5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--mid);
+  text-align: center;
+}
+
+/* Option toggle */
+.option-tabs {
+  display: flex; gap: 0; margin-bottom: 0.5rem; margin-top: 1.5rem;
+}
+.option-tab {
+  padding: 0.75rem 2rem; font-size: 0.88rem; font-weight: 600;
+  border: 1px solid var(--border); cursor: pointer;
+  background: var(--white); color: var(--mid); transition: all 0.2s;
+}
+.option-tab:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.option-tab:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; border-left: none; }
+.option-tab.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.option-desc {
+  font-size: 0.92rem; color: var(--mid); margin-bottom: 1.5rem;
+  line-height: 1.6; max-width: 650px;
+}
+
+/* Client logo in hero */
+.client-name { margin-bottom: 1.5rem; }
+.sb-logo { height: 56px; width: auto; color: var(--white); }
+
+/* PLATFORM */
+.platform-intro {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3rem; align-items: center; margin-bottom: 3.5rem;
+}
+.platform-intro-text {
+  font-size: 1rem; color: var(--mid); line-height: 1.75;
+}
+.platform-intro-text .highlight {
+  font-weight: 600; color: var(--navy);
+}
+.platform-preview {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.platform-img {
+  width: 100%; height: auto; display: block;
+  border-radius: var(--radius);
+}
+
+.platform-features {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.platform-feature {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 2rem;
+  position: relative; overflow: hidden;
+}
+.platform-feature::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: var(--yellow); opacity: 0;
+  transition: opacity 0.3s;
+}
+.platform-feature:hover::after { opacity: 1; }
+.platform-feature .pf-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: rgba(22,22,56,0.06); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 1.25rem; margin-bottom: 1.25rem;
+}
+.platform-feature h3 {
+  font-family: 'Syne', sans-serif; font-weight: 500;
+  font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);
+}
+.platform-feature p {
+  font-size: 0.88rem; color: var(--mid); line-height: 1.65;
+}
+.platform-cta {
+  margin-top: 2.5rem; text-align: center;
+}
+.platform-cta a {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.88rem; font-weight: 600; color: var(--navy);
+  text-decoration: none; padding: 0.6rem 1.5rem;
+  border: 1.5px solid var(--navy); border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+.platform-cta a:hover {
+  background: var(--navy); color: var(--white);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  nav ul { display: none; }
+  section, .hero, .cta-section { padding: 4rem 1.5rem; }
+  .goals-grid, .approach-grid, .why-grid, .deliverables-grid, .platform-features { grid-template-columns: 1fr; }
+  .pricing-summary { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .platform-intro { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="https://sketchdeck.com/wp-content/uploads/2021/12/sketchdeck-logo.png" alt="SketchDeck">
+  </a>
+  <ul>
+    <li><a href="#context">Context</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#pricing">Investment</a></li>
+    <li><a href="#platform">Platform</a></li>
+    <li><a href="#why-us">Why Us</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Let's Talk Next Steps &rarr;</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="tag">Project Overview &middot; March 2026</p>
+  <div class="client-name">
+    <svg viewBox="0 0 360 242.5" fill="currentColor" class="sb-logo">
+      <path d="M304.6 136.5h-40.1c-4.5 0-7.7 3-7.7 6.8V159c0 2.4 4 7.5 9.7 5.6 5.8-1.9 39.7-12.9 41.7-13.7 5.3-3.1 3.4-14.4-3.6-14.4zm3.5-46c-2-.8-35.9-11.7-41.7-13.7-5.8-1.9-9.7 2.7-9.7 6v15.3c0 3.8 3.2 6.8 7.7 6.8h40.1c7.1 0 9-11.3 3.6-14.4z"/>
+      <path d="M180 0 0 58.8v124.9l180 58.8 180-58.8V58.8L180 0zm-48 97.7h-30.9V84.3c0-3.2-3.6-8.3-9.6-6.3-7 2.3-37.9 12-42.1 13.8-4.6 2.2-5.3 14.6 8 14.7h55.5c17.6 0 19.2 9.6 19.2 14.9v71.3c0 13.3-16.8 13.3-23.7 11.1-6.4-1.8-69.6-22.1-82.4-26.2-1.9-.6-3.7-1.5-5.2-2.8-2.6-2.1-5.9-5.6-5.9-9.8v-18.9h31.5s1 5.4 5.4 7c4.1 1.6 36.7 11.5 40.4 12.7.3.1.5.1.8.1 1.7 0 7.7-.4 7.7-6.7v-13.9s1.2-7.4-9.3-7.4H28c-4.2 0-13.2-7.6-13.2-13.6V83.8c0-4.3 3.4-15.2 10.6-17.6 7.1-2.4 79.4-26 84.9-27.8C127.5 34 132 48.2 132 52.1v45.6zm55.3 63.9c-.2 2.6-7.3 51.8-7.3 51.8l-7.6-51.9s-15.6-6.5-15.6-20.4c0-11.9 8.1-18.4 9.8-19.5-1.4-1.4-9.8-7-9.8-20.7 0-13 14.8-20.3 14.8-20.3l8.3-49.5 7.2 50.1s9.8 4.7 11.6 9.9l-7.3 4.5c-5.4-10.2-26-8.4-26 6.9-.1 5.8 3.3 9.4 6.2 11.6 2.2 1.6 4.8 2.3 7.5 2.3h7.8v10.1c-7.3-.6-12.1 0-15.1 1.8-5.5 3.3-5.9 8.3-6 12.1 0 5.9 4.6 13.7 13.5 13.7 7.6 0 11.5-6 12.8-6.9l7.3 4.4c-3.6 6.8-10.2 8.7-12.1 10zm156-53.9c0 10.4-23.4 13.4-23.4 13.4s23.4 1.5 23.4 15.7v26.9c0 4.7-4.7 10.1-13 13s-81.7 26.7-86.4 28.4c-6.3 2.2-19.2-6.4-19.2-18.2V52.5c0-13.4 13-17.2 19.1-15.4 6.1 1.9 82.5 26 89.5 28.2 4.1 1.3 6.8 5.4 8.4 8.7 1.1 2.3 1.6 4.7 1.6 7.2v26.5z"/>
+    </svg>
+  </div>
+  <h1>Elevating your <span class="accent">quarterly board deck.</span></h1>
+  <p class="subtitle">A professional design and production engagement to transform S&B's board presentations into polished, visually consistent decks worthy of a $4.5B industry leader.</p>
+  <div class="actions">
+    <a href="#pricing" class="primary">View investment</a>
+    <a href="#approach" class="secondary">See the approach &rarr;</a>
+  </div>
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="value">60-80</div>
+      <div class="label">Slides Per Deck</div>
+    </div>
+    <div class="stat">
+      <div class="value">$4.5B</div>
+      <div class="label">S&B Revenue</div>
+    </div>
+    <div class="stat">
+      <div class="value">Quarterly</div>
+      <div class="label">Board Cadence</div>
+    </div>
+    <div class="stat">
+      <div class="value">13 Yrs</div>
+      <div class="label">Agency Experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEXT -->
+<section id="context" class="bg-offwhite">
+  <p class="section-tag">What we heard</p>
+  <h2 class="section-title">A board deck that matches the caliber of your work.</h2>
+  <p class="context-body">S&B Engineers and Constructors designs and builds some of the largest industrial facilities in the world. But your quarterly board deck - the single most important internal document your leadership produces - is assembled ad hoc by multiple teams with inconsistent formatting, competing chart styles, and no unified design language. Your senior leaders are spending hours on slide assembly instead of strategy. This engagement fixes that.</p>
+  <div class="goals-grid">
+    <div class="goal-card">
+      <div class="icon">&#9201;</div>
+      <h3>Free Up Leadership Time</h3>
+      <p>Your SVPs and VPs should be deciding what to say to the board, not wrestling with PowerPoint. We take the production burden off your leadership team so they can focus on strategy and content.</p>
+    </div>
+    <div class="goal-card">
+      <div class="icon">&#9632;</div>
+      <h3>Unify Visual Consistency</h3>
+      <p>With 60-80 slides coming from multiple functional teams - commercial strategy, financials, project health - visual inconsistency is inevitable. We create a unified design system so every slide looks like it came from the same team.</p>
+    </div>
+    <div class="goal-card">
+      <div class="icon">&#128200;</div>
+      <h3>Elevate Data Visualization</h3>
+      <p>Financial results, operational metrics, and project health data deserve clear, professional visualization. We transform raw data into charts and graphics that communicate at a glance and drive informed board decisions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <p class="section-tag">The EPC presentation landscape</p>
+  <h2 class="section-title">Board decks are your leadership's face to the board.</h2>
+  <p class="section-subtitle">For a company of S&B's scale and reputation, the quarterly board deck should reflect the same precision and professionalism you bring to every project you build.</p>
+  <div class="approach-grid">
+    <div class="approach-card">
+      <h3>Executive Time Recovery</h3>
+      <p>If 5 senior leaders each spend 10+ hours assembling their sections, that's 50+ hours of executive time per quarter on slide formatting. Outsourcing production recovers that time for higher-value work and directly impacts the bottom line.</p>
+    </div>
+    <div class="approach-card">
+      <h3>Cross-Functional Coherence</h3>
+      <p>Commercial strategy, functional disciplines, strategic initiatives, financial results, and project health - each section currently uses different chart types, formatting, and visual language. A unified design system ties it all together.</p>
+    </div>
+    <div class="approach-card">
+      <h3>Repeatable Quarterly Process</h3>
+      <p>This isn't a one-off project. We build a scalable system and template that accelerates every future board deck, reducing production time and cost with each quarterly cycle.</p>
+    </div>
+    <div class="approach-card">
+      <h3>Board-Level Polish</h3>
+      <p>S&B is the #1 energy engineering firm in Houston. Your board presentations should reflect that standing - with professional typography, consistent data visualization, and a design system that commands attention.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="bg-navy">
+  <p class="section-tag">The path to a better board deck</p>
+  <h2 class="section-title" style="color:var(--white)">Production process.</h2>
+  <p class="section-subtitle">A focused engagement that moves from kickoff to final delivery in 3-4 weeks, designed to hit your April 23 deadline for the April 30 board meeting.</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-number">01</div>
+      <div class="timeline-content">
+        <span class="phase-tag">Kickoff & Setup</span><span class="month-tag">Week 1</span>
+        <h3>Align on scope, content, and design direction</h3>
+        <p>Kickoff call with key stakeholders. Receive existing deck, brand guidelines, and raw content. Review current template and identify design opportunities. Establish content submission timeline and communication cadence.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-number">02</div>
+      <div class="timeline-content">
+        <span class="phase-tag">Style Samples</span><span class="month-tag">Week 1-2</span>
+        <h3>2 design directions for your team to evaluate</h3>
+        <p>Create 3-5 sample slides in two distinct style directions. Present to S&B leadership for feedback and selection. This de-risks the engagement - you see exactly what the finished product looks like before we build the full deck.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-number">03</div>
+      <div class="timeline-content">
+        <span class="phase-tag">Full Production</span><span class="month-tag">Week 2-3</span>
+        <h3>Build the complete 60-80 slide deck</h3>
+        <p>Dedicated designer, art director, and quality control team build the full deck in your approved style direction. Data visualization for financial and operational slides. Mid-point check-in to review progress and incorporate feedback.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-number">04</div>
+      <div class="timeline-content">
+        <span class="phase-tag">Revisions & Delivery</span><span class="month-tag">Week 3-4</span>
+        <h3>Refine, polish, and deliver the final deck</h3>
+        <p>Two rounds of revisions included. Final quality check across all slides for consistency. Deliver production-ready deck and reusable template system for future quarters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="bg-offwhite">
+  <p class="section-tag">Investment</p>
+  <h2 class="section-title">Preliminary estimates.</h2>
+  <p class="section-subtitle">Two options based on the level of support S&B needs. These are preliminary estimates - final pricing will be confirmed after we receive brand guidelines, content, and examples of previous decks.</p>
+
+  <div class="option-tabs">
+    <div class="option-tab active" onclick="showOption(1)">Option 1: Design & Production</div>
+    <div class="option-tab" onclick="showOption(2)">Option 2: Design + Narrative</div>
+  </div>
+
+  <div id="option1" class="option-content">
+    <p class="option-desc">We take your content and data and handle layout, design, formatting, and data visualization. You provide the words and numbers - we make them look exceptional.</p>
+    <table class="pricing-table">
+      <thead><tr><th>#</th><th>Description</th><th class="cost-col">Low (60 slides)</th><th class="cost-col">Mid (70 slides)</th><th class="cost-col">High (80 slides)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Kickoff, content review &amp; style samples (3-5 slides, 2 directions)</td><td class="cost-col">Included</td><td class="cost-col">Included</td><td class="cost-col">Included</td></tr>
+        <tr><td>2</td><td>Full deck design, layout &amp; formatting</td><td class="cost-col">Included</td><td class="cost-col">Included</td><td class="cost-col">Included</td></tr>
+        <tr><td>3</td><td>Data visualization (financial, operational, project health)</td><td class="cost-col">Included</td><td class="cost-col">Included</td><td class="cost-col">Included</td></tr>
+        <tr><td>4</td><td>Two rounds of revisions &amp; final delivery</td><td class="cost-col">Included</td><td class="cost-col">Included</td><td class="cost-col">Included</td></tr>
+        <tr><td></td><td><strong>Total</strong></td><td class="cost-col"><strong>$12,000</strong></td><td class="cost-col"><strong>$14,500</strong></td><td class="cost-col"><strong>$17,000</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="option2" class="option-content" style="display:none">
+    <p class="option-desc">Everything in Option 1, plus we help shape the story flow and refine copy for a board-level audience. Ideal if your team wants support translating raw content into a clear narrative.</p>
+    <table class="pricing-table">
+      <thead><tr><th>#</th><th>Description</th><th class="cost-col">Low (60 slides)</th><th class="cost-col">Mid (70 slides)</th><th class="cost-col">High (80 slides)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Kickoff, content review &amp; style samples (3-5 slides, 2 directions)</td><td class="cost-col">Included</td><td class="cost-col">Included</td><td class="cost-col">Included</td></tr>
+        <tr><td>2</td><td>Full deck design, layout &amp; formatting</td><td class="cost-col">Included</td><td class="cost-col">Included</td><td class="cost-col">Included</td></tr>
+        <tr><td>3</td><td>Data visualization (financial, operational, project health)</td><td class="cost-col">Included</td><td class="cost-col">Included</td><td class="cost-col">Included</td></tr>
+        <tr><td>4</td><td>Narrative &amp; copy refinement for board-level audience</td><td class="cost-col">Included</td><td class="cost-col">Included</td><td class="cost-col">Included</td></tr>
+        <tr><td>5</td><td>Two rounds of revisions &amp; final delivery</td><td class="cost-col">Included</td><td class="cost-col">Included</td><td class="cost-col">Included</td></tr>
+        <tr><td></td><td><strong>Total</strong></td><td class="cost-col"><strong>$14,000</strong></td><td class="cost-col"><strong>$18,000</strong></td><td class="cost-col"><strong>$22,000</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="pricing-note">These are preliminary estimates only. Final pricing will be confirmed after we review S&B's brand guidelines, existing content, and examples of previous board decks. Membership pricing available for ongoing quarterly engagements.</p>
+
+  <div class="pricing-summary">
+    <div class="pricing-stat">
+      <div class="ps-value">$12-22K</div>
+      <div class="ps-label">Estimated Range</div>
+    </div>
+    <div class="pricing-stat">
+      <div class="ps-value">3-4 Weeks</div>
+      <div class="ps-label">Production Timeline</div>
+    </div>
+    <div class="pricing-stat">
+      <div class="ps-value">Dedicated</div>
+      <div class="ps-label">Designer + AD + QC Team</div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section id="deliverables">
+  <p class="section-tag">What you get</p>
+  <h2 class="section-title">Engagement deliverables.</h2>
+  <p class="section-subtitle">Everything S&B needs to go from fragmented slide assembly to a polished, board-ready presentation.</p>
+  <div class="deliverables-grid">
+    <div class="deliverable-card">
+      <div class="icon">&#127912;</div>
+      <h3>Style Samples</h3>
+      <p>3-5 sample slides in two distinct design directions for your leadership team to review and select before full production begins.</p>
+    </div>
+    <div class="deliverable-card">
+      <div class="icon">&#128202;</div>
+      <h3>Data Visualization</h3>
+      <p>Professional charts, graphs, and visual frameworks for financial results, operational metrics, and project health data across all slides.</p>
+    </div>
+    <div class="deliverable-card">
+      <div class="icon">&#128196;</div>
+      <h3>Complete Board Deck</h3>
+      <p>60-80 slides covering commercial strategy, functional disciplines, strategic initiatives, financial results, and project health in a unified design.</p>
+    </div>
+    <div class="deliverable-card">
+      <div class="icon">&#128736;</div>
+      <h3>Reusable Template</h3>
+      <p>A master template system built for S&B's brand that accelerates future quarterly decks and ensures visual consistency going forward.</p>
+    </div>
+    <div class="deliverable-card">
+      <div class="icon">&#128101;</div>
+      <h3>Dedicated Team</h3>
+      <p>A designer, art director, and quality control specialist assigned to your project, with a kickoff call and two check-in meetings built in.</p>
+    </div>
+    <div class="deliverable-card">
+      <div class="icon">&#128260;</div>
+      <h3>Two Revision Rounds</h3>
+      <p>Structured feedback cycles to refine the deck to your exact specifications, ensuring the final product meets your board's expectations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM -->
+<section id="platform" class="bg-offwhite">
+  <p class="section-tag">Your creative command center</p>
+  <h2 class="section-title">One platform to manage it all.</h2>
+  <div class="platform-intro">
+    <div class="platform-intro-text">
+      <p>Every S&B team member gets access to <span class="highlight">app.sketchdeck.com</span> - our proprietary creative collaboration platform. It connects your team and ours in one place, replacing scattered email threads, lost files, and unclear feedback with a single, intuitive workspace.</p>
+      <p style="margin-top:1rem;">Brief projects, share visual feedback with pin-based annotations, manage all your creative assets, and track real-time project metrics - all without scheduling another meeting.</p>
+    </div>
+    <div class="platform-preview">
+      <img src="https://docs.google.com/presentation/d/19x8fhOicQ2kdeTgig3KyRElDjxTjfpXRmdQcAXHOdkc/export/png?id=19x8fhOicQ2kdeTgig3KyRElDjxTjfpXRmdQcAXHOdkc&pageid=p8" alt="SketchDeck Creative Collaboration Platform" class="platform-img">
+    </div>
+  </div>
+  <div class="platform-features">
+    <div class="platform-feature">
+      <div class="pf-icon">&#128203;</div>
+      <h3>Project Briefs</h3>
+      <p>Clear direction without endless email chains. Submit structured creative briefs that capture scope, goals, brand guidelines, and deadlines so our team hits the ground running on every board deck cycle.</p>
+    </div>
+    <div class="platform-feature">
+      <div class="pf-icon">&#128205;</div>
+      <h3>Pin-Based Visual Feedback</h3>
+      <p>Drop pins directly on slide designs to leave precise, contextual feedback. No more vague email comments or confusing markup. Your entire team can collaborate visually in real time.</p>
+    </div>
+    <div class="platform-feature">
+      <div class="pf-icon">&#128193;</div>
+      <h3>File Management &amp; Versioning</h3>
+      <p>Every draft, revision, and final file lives in one organized library. Find everything you've ever worked on, even when team members are out of office. No more hunting through inboxes.</p>
+    </div>
+    <div class="platform-feature">
+      <div class="pf-icon">&#128200;</div>
+      <h3>Real-Time Project Tracking</h3>
+      <p>Full visibility into project status, spend, timeline, and deliverable mix - updated in real time. Know exactly where your board deck stands at any moment without chasing status updates.</p>
+    </div>
+    <div class="platform-feature">
+      <div class="pf-icon">&#9745;</div>
+      <h3>Task Management</h3>
+      <p>Track every action item, revision request, and approval milestone in one place. Clear ownership and deadlines keep the production process moving efficiently through every quarterly cycle.</p>
+    </div>
+    <div class="platform-feature">
+      <div class="pf-icon">&#127912;</div>
+      <h3>Brand Pages</h3>
+      <p>Your S&B brand guidelines, color palettes, fonts, logos, and approved assets live on a dedicated brand page. Our designers reference it automatically, ensuring every slide stays on-brand.</p>
+    </div>
+  </div>
+  <div class="platform-cta">
+    <a href="https://youtube.com/playlist?list=PLnC7a7QepXQ5wrFysUtRCABSF20vN1vT3" target="_blank">Explore the platform &rarr;</a>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why-us" class="bg-navy">
+  <p class="section-tag">Where we fit</p>
+  <h2 class="section-title" style="color:var(--white)">Why SketchDeck.</h2>
+  <p class="section-subtitle">With 13 years operating as a full-service creative agency, SketchDeck brings the design expertise and operational scale needed to deliver board-level presentations for companies like S&B.</p>
+  <div class="why-stats">
+    <div class="why-stat">
+      <div class="ws-value">200+</div>
+      <div class="ws-label">Creatives &amp; Marketers</div>
+    </div>
+    <div class="why-stat">
+      <div class="ws-value">Fortune 500</div>
+      <div class="ws-label">Trusted Clients</div>
+    </div>
+    <div class="why-stat">
+      <div class="ws-value">53+</div>
+      <div class="ws-label">Pentair Projects (Industrial)</div>
+    </div>
+    <div class="why-stat">
+      <div class="ws-value">3x</div>
+      <div class="ws-label">Great Place to Work ('23-'25)</div>
+    </div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <h3>Industrial &amp; Energy Experience</h3>
+      <p>53+ projects for Pentair (Fortune 500 industrial), Constellation Energy board materials, Pacifico Energy investor decks, Northland Power, and Cargill Industrial. We understand your world.</p>
+    </div>
+    <div class="why-card">
+      <h3>Board &amp; Executive Deck Specialists</h3>
+      <p>We've produced CEO pitch decks, board meeting decks, and investor materials for companies across industries. We know what boards expect and how to deliver it.</p>
+    </div>
+    <div class="why-card">
+      <h3>De-Risked with Style Samples</h3>
+      <p>You see exactly what the finished product looks like before we build the full deck. Most agencies want a full contract before producing anything. We let the work speak for itself.</p>
+    </div>
+    <div class="why-card">
+      <h3>Built for Ongoing Partnerships</h3>
+      <p>This isn't just one deck. We build a template system and establish a production rhythm that makes every future quarter faster, easier, and more cost-effective through membership pricing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <h2 class="section-title">Ready to elevate your<br>board presentations?</h2>
+  <p class="section-subtitle">This proposal is ready to move forward. Reach out to the SketchDeck team to finalize scope and kick off production for the April board deck.</p>
+  <a href="mailto:collin.williamson@sketchdeck.com" class="cta-btn">Let's Talk Next Steps &rarr;</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  SketchDeck &middot; sketchdeck.com &middot; Quarterly Board Deck Production Proposal for S&amp;B Engineers and Constructors &middot; March 2026
+</footer>
+
+<script>
+function showOption(n) {
+  document.getElementById('option1').style.display = n === 1 ? 'block' : 'none';
+  document.getElementById('option2').style.display = n === 2 ? 'block' : 'none';
+  const tabs = document.querySelectorAll('.option-tab');
+  tabs[0].classList.toggle('active', n === 1);
+  tabs[1].classList.toggle('active', n === 2);
+}
+</script>
+
+</body>
+</html>
